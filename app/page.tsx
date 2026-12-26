@@ -66,7 +66,7 @@ const SKILLS = [
       "MongoDB",
       "Git va GitHub",
       "Docker (Asoslari)",
-      "Vercel orqali joylash",
+      "Vercel / Netlify Deploy",
     ],
   },
 ];
@@ -146,6 +146,7 @@ export default function PortfolioPage() {
   const [activeFilter, setActiveFilter] = useState<Category>("Barchasi");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [copied, setCopied] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const filteredProjects =
     activeFilter === "Barchasi"
@@ -160,7 +161,10 @@ export default function PortfolioPage() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedProject(null);
+      if (e.key === "Escape") {
+        setSelectedProject(null);
+        setMenuOpen(false);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -169,41 +173,88 @@ export default function PortfolioPage() {
   return (
     <div className="min-h-screen bg-[#09090b] bg-grain relative">
       {/* Yuqori Navigatsiya */}
-      <header className="sticky top-0 z-40 border-b border-white/15 bg-[#09090b]/85 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
-          <a
-            href="#"
-            className="font-display font-extrabold text-xl tracking-tight flex items-center gap-2"
-          >
-            <span className="inline-block w-3 h-3 bg-[#d9f99d]" />
-            {PROFILE.shortMark}
-          </a>
+      <header className="sticky top-0 z-40 border-b border-white/15 bg-[#09090b]/90 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+          {/* Logo + Navigatsiya yonma-yon */}
+          <div className="flex items-center gap-6 lg:gap-10 min-w-0">
+            <a
+              href="#"
+              className="font-display font-extrabold text-lg sm:text-xl tracking-tight flex items-center gap-2 shrink-0 whitespace-nowrap"
+            >
+              <span className="inline-block w-3 h-3 bg-[#d9f99d]" />
+              {PROFILE.shortMark}
+            </a>
 
-          <nav className="hidden md:flex items-center gap-8 font-mono-code text-xs uppercase tracking-widest">
-            <a href="#work" className="text-zinc-400 hover:text-[#d9f99d] transition-colors">
+            <nav className="hidden md:flex items-center gap-3.5 lg:gap-6 xl:gap-8 font-mono-code text-[11px] xl:text-xs uppercase tracking-wide xl:tracking-widest whitespace-nowrap">
+              <a href="#work" className="text-zinc-400 hover:text-[#d9f99d] transition-colors">
+                01. Loyihalar
+              </a>
+              <a href="#about" className="text-zinc-400 hover:text-[#d9f99d] transition-colors">
+                02. Men haqimda
+              </a>
+              <a href="#skills" className="text-zinc-400 hover:text-[#d9f99d] transition-colors">
+                03. Ko‘nikmalar
+              </a>
+              <a href="#contact" className="text-zinc-400 hover:text-[#d9f99d] transition-colors">
+                04. Bog‘lanish
+              </a>
+            </nav>
+          </div>
+
+          <div className="flex items-center gap-3 shrink-0">
+            <a
+              href={PROFILE.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 border-2 border-[#fafaf9] bg-[#09090b] text-xs font-mono-code uppercase tracking-wider font-bold whitespace-nowrap hover:bg-[#d9f99d] hover:text-[#09090b] hover:border-[#d9f99d] transition-all"
+            >
+              <GitHubIcon className="w-4 h-4" />
+              <span>GitHub</span>
+            </a>
+
+            <button
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label="Menyuni ochish"
+              className="md:hidden px-3 py-2 border-2 border-white/30 text-xs font-mono-code uppercase tracking-wider text-zinc-200 hover:border-[#d9f99d] hover:text-[#d9f99d] cursor-pointer"
+            >
+              {menuOpen ? "✕" : "☰"}
+            </button>
+          </div>
+        </div>
+
+        {/* Faqat kichik telefon ekranlari uchun menyu */}
+        {menuOpen && (
+          <nav className="md:hidden border-t border-white/15 bg-[#111115] px-5 py-5 flex flex-col gap-4 font-mono-code text-xs uppercase tracking-widest">
+            <a
+              href="#work"
+              onClick={() => setMenuOpen(false)}
+              className="text-zinc-300 hover:text-[#d9f99d]"
+            >
               01. Loyihalar
             </a>
-            <a href="#about" className="text-zinc-400 hover:text-[#d9f99d] transition-colors">
+            <a
+              href="#about"
+              onClick={() => setMenuOpen(false)}
+              className="text-zinc-300 hover:text-[#d9f99d]"
+            >
               02. Men haqimda
             </a>
-            <a href="#skills" className="text-zinc-400 hover:text-[#d9f99d] transition-colors">
+            <a
+              href="#skills"
+              onClick={() => setMenuOpen(false)}
+              className="text-zinc-300 hover:text-[#d9f99d]"
+            >
               03. Ko‘nikmalar
             </a>
-            <a href="#contact" className="text-zinc-400 hover:text-[#d9f99d] transition-colors">
+            <a
+              href="#contact"
+              onClick={() => setMenuOpen(false)}
+              className="text-zinc-300 hover:text-[#d9f99d]"
+            >
               04. Bog‘lanish
             </a>
           </nav>
-
-          <a
-            href={PROFILE.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 border-2 border-[#fafaf9] bg-[#09090b] text-xs font-mono-code uppercase tracking-wider font-bold hover:bg-[#d9f99d] hover:text-[#09090b] hover:border-[#d9f99d] transition-all"
-          >
-            <GitHubIcon className="w-4 h-4" />
-            <span>GitHub</span>
-          </a>
-        </div>
+        )}
       </header>
 
       {/* Asosiy Hero Qismi */}
@@ -222,11 +273,9 @@ export default function PortfolioPage() {
             </span>
           </div>
 
-          <h1 className="font-display font-extrabold uppercase leading-[0.92] tracking-tighter text-[clamp(2.6rem,8vw,6.8rem)] mb-8">
+          <h1 className="font-display font-extrabold uppercase leading-[0.98] tracking-tighter text-[clamp(2rem,7.2vw,6.2rem)] mb-8">
             <span className="block text-[#fafaf9]">SA’DULLAYEV</span>
-            <span className="block text-transparent bg-clip-text bg-liner-to-r from-[#d9f99d] via-[#fafaf9] to-[#ff4d00]">
-              A’ZAM
-            </span>
+            <span className="block text-[#d9f99d]">A’ZAM</span>
           </h1>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
@@ -237,7 +286,7 @@ export default function PortfolioPage() {
             <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-4">
               <a
                 href="#work"
-                className="px-7 py-4 bg-[#d9f99d] text-[#09090b] font-display font-bold uppercase tracking-wide text-sm border-2 border-[#d9f99d] shadow-[5px_5px_0px_#fafaf9] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0px_#ff4d00] transition-all"
+                className="px-7 py-4 bg-[#d9f99d] text-[#09090b] font-display font-bold uppercase tracking-wide text-sm border-2 border-[#d9f99d] shadow-[5px_5px_0px_#fafaf9] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[8px_8px_0px_#ff4d00] transition-all"
               >
                 Loyihalarni ko‘rish ↓
               </a>
@@ -285,12 +334,11 @@ export default function PortfolioPage() {
               <p className="font-mono-code text-xs uppercase tracking-widest text-[#ff4d00] mb-3">
                 01 // Tanlangan ishlar
               </p>
-              <h2 className="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight">
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight">
                 Tanlangan Loyihalar.
               </h2>
             </div>
 
-            {/* Toifalar bo'yicha filtrlash */}
             <div className="flex flex-wrap gap-2">
               {(["Barchasi", "Full-Stack", "Frontend", "Backend"] as Category[]).map(
                 (cat) => (
@@ -310,7 +358,6 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          {/* Loyihalar To'ri */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {filteredProjects.map((project) => (
               <article
@@ -378,12 +425,12 @@ export default function PortfolioPage() {
 
       {/* Men Haqimda Bo'limi */}
       <section id="about" className="py-20 sm:py-28 border-b border-white/15">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-5">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-6">
             <p className="font-mono-code text-xs uppercase tracking-widest text-[#d9f99d] mb-3">
               02 // Kod ortidagi g‘oya
             </p>
-            <h2 className="font-display font-extrabold text-4xl sm:text-5xl uppercase tracking-tight leading-none mb-6">
+            <h2 className="font-display font-extrabold text-[1.6rem] sm:text-4xl lg:text-[2rem] xl:text-[2.65rem] uppercase tracking-tight leading-[1.05] mb-6">
               Shakl va <br />
               <span className="text-[#ff4d00]">Funksionallik.</span>
             </h2>
@@ -398,13 +445,13 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-6 text-lg text-zinc-300 leading-relaxed">
+          <div className="lg:col-span-6 space-y-6 text-lg text-zinc-300 leading-relaxed">
             {PROFILE.bioParagraphs.map((para, idx) => (
               <p key={idx}>{para}</p>
             ))}
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6">
-              <div className="border border-white/15 p-4 bg-white/2">
+              <div className="border border-white/15 p-4 bg-white/[0.02]">
                 <div className="font-display font-extrabold text-3xl text-[#d9f99d]">
                   To‘liq
                 </div>
@@ -412,7 +459,7 @@ export default function PortfolioPage() {
                   Full-Stack Yondashuv
                 </div>
               </div>
-              <div className="border border-white/15 p-4 bg-white/2">
+              <div className="border border-white/15 p-4 bg-white/[0.02]">
                 <div className="font-display font-extrabold text-3xl text-[#ff4d00]">
                   100%
                 </div>
@@ -420,7 +467,7 @@ export default function PortfolioPage() {
                   Moslashuvchan UI
                 </div>
               </div>
-              <div className="border border-white/15 p-4 bg-white/2 col-span-2 sm:col-span-1">
+              <div className="border border-white/15 p-4 bg-white/[0.02] col-span-2 sm:col-span-1">
                 <div className="font-display font-extrabold text-3xl text-[#38bdf8]">
                   Next.js
                 </div>
@@ -439,7 +486,7 @@ export default function PortfolioPage() {
           <p className="font-mono-code text-xs uppercase tracking-widest text-[#38bdf8] mb-3">
             03 // Texnik Arsenal
           </p>
-          <h2 className="font-display font-extrabold text-4xl sm:text-5xl uppercase tracking-tight mb-12">
+          <h2 className="font-display font-extrabold text-[1.65rem] sm:text-4xl md:text-5xl uppercase tracking-tight mb-12">
             Ko‘nikmalar va Texnologiyalar
           </h2>
 
@@ -478,7 +525,7 @@ export default function PortfolioPage() {
             <p className="font-mono-code text-xs uppercase tracking-widest text-[#d9f99d] mb-4">
               04 // Bog‘lanish
             </p>
-            <h2 className="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight mb-6">
+            <h2 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight mb-6">
               Dadil G‘oyangiz Bormi? <br />
               Birga Quramiz.
             </h2>
@@ -540,7 +587,7 @@ export default function PortfolioPage() {
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="w-full max-w-2xl border-2 border-[#fafaf9] bg-[#111115] p-6 sm:p-10 shadow-[10px_10px_0px_#d9f99d] relative"
+            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto border-2 border-[#fafaf9] bg-[#111115] p-6 sm:p-10 shadow-[10px_10px_0px_#d9f99d] relative"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/15">
